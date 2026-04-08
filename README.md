@@ -5,14 +5,15 @@ Nền tảng thương mại điện tử chuyên biệt thiết bị di động
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMEX - Thương mại điện tử thiết bị di động </title>
+    <meta name="description" content="IMEX - Nền tảng thương mại điện tử chuyên thiết bị di động. Điện thoại, laptop, tablet, tai nghe, máy chơi game...">
+    <title>IMEX - Thiết Bị Di Động Thông Minh</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&display=swap');
         
         :root {
-            --primary: #00d4ff;
+            --primary: #0ea5e9;
         }
         
         * {
@@ -21,13 +22,43 @@ Nền tảng thương mại điện tử chuyên biệt thiết bị di động
             transition-duration: 150ms;
         }
         
+        .tailwind-ready * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #7dd3fc 100%);
+        }
+        
         .product-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgb(0 212 255 / 0.1), 0 8px 10px -6px rgb(0 212 255 / 0.1);
+            box-shadow: 0 20px 25px -5px rgb(14 165 233 / 0.1), 0 8px 10px -6px rgb(14 165 233 / 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #0ea5e9;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
         }
         
         .modal {
@@ -35,1015 +66,1353 @@ Nền tảng thương mại điện tử chuyên biệt thiết bị di động
         }
         
         @keyframes modalPop {
-            0% { transform: scale(0.95); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
         }
         
-        .cart-item {
+        .cart-slide {
             animation: slideIn 0.3s ease-out forwards;
         }
     </style>
 </head>
-<body class="bg-gray-950 text-white font-sans">
+<body class="tailwind-ready bg-white text-gray-900">
     <!-- NAVBAR -->
-    <nav class="bg-black border-b border-white/10 sticky top-0 z-50">
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 bg-cyan-400 rounded-2xl flex items-center justify-center text-black font-bold text-2xl">📱</div>
-                    <div>
-                        <span class="text-2xl font-semibold tracking-tighter">IMEX</span>
-                        <span class="text-xs text-cyan-400 font-medium block -mt-1">IMPORT • EXPORT</span>
+                    <div class="w-9 h-9 bg-[#0ea5e9] rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                        📱
                     </div>
+                    <div class="logo-font text-3xl font-bold tracking-tighter text-[#0ea5e9]">IMEX</div>
+                    <span class="text-xs font-medium px-2.5 py-1 bg-[#0ea5e9]/10 text-[#0ea5e9] rounded-3xl">TECH STORE</span>
                 </div>
 
                 <!-- Menu -->
                 <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                    <a onclick="navigateTo('home')" class="hover:text-cyan-400 cursor-pointer flex items-center gap-1">
-                        <i class="fas fa-home"></i>
+                    <a onclick="navigateToSection('home')" class="nav-link cursor-pointer flex items-center gap-1 hover:text-[#0ea5e9]">
+                        <i class="fa-solid fa-house"></i>
                         <span>Trang chủ</span>
                     </a>
-                    <a onclick="navigateTo('products')" class="hover:text-cyan-400 cursor-pointer flex items-center gap-1">
-                        <i class="fas fa-mobile-alt"></i>
-                        <span>Sản phẩm</span>
+                    <a onclick="navigateToSection('shop')" class="nav-link cursor-pointer flex items-center gap-1 hover:text-[#0ea5e9]">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Cửa hàng</span>
                     </a>
-                    <a onclick="navigateTo('categories')" class="hover:text-cyan-400 cursor-pointer flex items-center gap-1">
-                        <i class="fas fa-th-large"></i>
+                    <a onclick="showCategoryModal()" class="nav-link cursor-pointer flex items-center gap-1 hover:text-[#0ea5e9]">
+                        <i class="fa-solid fa-layer-group"></i>
                         <span>Danh mục</span>
                     </a>
-                    <a onclick="navigateTo('orders')" class="hover:text-cyan-400 cursor-pointer flex items-center gap-1">
-                        <i class="fas fa-truck"></i>
-                        <span>Đơn hàng</span>
+                    <a onclick="navigateToSection('deals')" class="nav-link cursor-pointer flex items-center gap-1 hover:text-[#0ea5e9]">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Khuyến mãi</span>
+                    </a>
+                    <a onclick="showCompareModal()" class="nav-link cursor-pointer flex items-center gap-1 hover:text-[#0ea5e9]">
+                        <i class="fa-solid fa-balance-scale"></i>
+                        <span>So sánh</span>
                     </a>
                 </div>
 
                 <!-- Right side -->
                 <div class="flex items-center gap-4">
                     <!-- Search -->
-                    <div onclick="navigateTo('products')" class="hidden sm:flex items-center bg-white/10 hover:bg-white/20 text-white px-4 h-10 rounded-3xl text-sm cursor-pointer border border-white/10">
-                        <i class="fas fa-search mr-2"></i>
-                        Tìm iPhone, MacBook, AirPods...
+                    <div onclick="showSearchModal()" class="flex items-center bg-gray-100 hover:bg-gray-200 rounded-3xl px-5 py-2 text-sm cursor-pointer w-72 max-w-xs">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 mr-3"></i>
+                        <span class="text-gray-500">Tìm điện thoại, laptop, tai nghe...</span>
+                    </div>
+
+                    <!-- Account -->
+                    <div onclick="toggleAccountModal()" class="flex items-center cursor-pointer">
+                        <i class="fa-solid fa-circle-user text-2xl text-[#0ea5e9]"></i>
+                        <div class="ml-2 text-sm">
+                            <div id="user-name-display" class="font-medium">Đăng nhập</div>
+                            <div class="text-xs text-gray-500">Tài khoản</div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist -->
+                    <div onclick="showWishlist()" class="relative cursor-pointer">
+                        <i class="fa-solid fa-heart text-2xl hover:text-[#0ea5e9]"></i>
+                        <span id="wishlist-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                     </div>
 
                     <!-- Cart -->
-                    <div onclick="showCart()" class="relative cursor-pointer flex items-center gap-2 hover:text-cyan-400">
-                        <i class="fas fa-shopping-cart text-2xl"></i>
-                        <span id="cart-count" class="absolute -top-1 -right-1 bg-cyan-400 text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-                        <span class="hidden md:block text-sm font-medium">Giỏ hàng</span>
-                    </div>
-
-                    <!-- User -->
-                    <div onclick="showUserModal()" class="flex items-center gap-2 cursor-pointer">
-                        <div id="user-avatar" class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center text-sm font-bold">
-                            👤
-                        </div>
-                        <div>
-                            <div id="user-name" class="text-sm font-semibold">Khách B2C</div>
-                            <div id="user-type-badge" class="text-[10px] px-2 py-px bg-cyan-400 text-black rounded-full font-medium inline-block">B2C</div>
-                        </div>
+                    <div onclick="toggleCart()" class="relative cursor-pointer">
+                        <i class="fa-solid fa-shopping-cart text-2xl hover:text-[#0ea5e9]"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-[#0ea5e9] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                     </div>
 
                     <!-- Mobile menu -->
                     <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
-                        <i class="fas fa-bars"></i>
+                        <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-white/10 px-6 py-4">
-            <div class="flex flex-col gap-4 text-sm">
-                <a onclick="navigateTo('home');toggleMobileMenu()" class="flex items-center gap-3 py-2"><i class="fas fa-home w-5"></i> Trang chủ</a>
-                <a onclick="navigateTo('products');toggleMobileMenu()" class="flex items-center gap-3 py-2"><i class="fas fa-mobile-alt w-5"></i> Sản phẩm</a>
-                <a onclick="navigateTo('categories');toggleMobileMenu()" class="flex items-center gap-3 py-2"><i class="fas fa-th-large w-5"></i> Danh mục</a>
-                <a onclick="navigateTo('orders');toggleMobileMenu()" class="flex items-center gap-3 py-2"><i class="fas fa-truck w-5"></i> Đơn hàng</a>
-                <div class="pt-4 border-t border-white/10">
-                    <button onclick="switchRole();toggleMobileMenu()" 
-                            class="w-full bg-white/10 hover:bg-white/20 text-white py-3 rounded-3xl text-sm font-medium flex items-center justify-center gap-2">
-                        <i class="fas fa-exchange-alt"></i>
-                        Chuyển B2B ↔ B2C
-                    </button>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-4">
+            <div class="flex flex-col gap-4 text-sm font-medium">
+                <a onclick="navigateToSection('home');toggleMobileMenu()" class="flex items-center gap-3 py-2">🏠 Trang chủ</a>
+                <a onclick="navigateToSection('shop');toggleMobileMenu()" class="flex items-center gap-3 py-2">🛒 Cửa hàng</a>
+                <a onclick="showCategoryModal();toggleMobileMenu()" class="flex items-center gap-3 py-2">📂 Danh mục</a>
+                <a onclick="navigateToSection('deals');toggleMobileMenu()" class="flex items-center gap-3 py-2">🔥 Khuyến mãi</a>
+                <a onclick="showCompareModal();toggleMobileMenu()" class="flex items-center gap-3 py-2">⚖️ So sánh</a>
+                <div class="pt-4 border-t flex gap-4">
+                    <button onclick="toggleAccountModal();toggleMobileMenu()" class="flex-1 py-3 bg-[#0ea5e9] text-white rounded-3xl font-medium">Tài khoản</button>
+                    <button onclick="toggleCart();toggleMobileMenu()" class="flex-1 py-3 border border-[#0ea5e9] text-[#0ea5e9] rounded-3xl font-medium">Giỏ hàng</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- HOME SECTION -->
-    <div id="home-section" class="section">
-        <div class="max-w-7xl mx-auto px-6 py-12">
-            <!-- Hero -->
-            <div class="bg-gradient-to-r from-cyan-400/10 to-blue-600/10 rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center gap-10">
-                <div class="md:w-1/2">
-                    <div class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-4 h-8 rounded-3xl mb-6">
-                        🌍 IMEX • Nhập khẩu - Xuất khẩu
-                    </div>
-                    <h1 class="text-5xl md:text-6xl font-bold tracking-tighter leading-none mb-4">
-                        Thiết bị di động<br>chất lượng cao<br>cho B2B &amp; B2C
-                    </h1>
-                    <p class="text-xl text-gray-400 mb-8 max-w-md">
-                        Điện thoại, máy tính, tai nghe, máy chơi game... 
-                        Nhập khẩu trực tiếp từ Mỹ, Hàn, Nhật • Giao hàng toàn quốc
-                    </p>
-                    <div class="flex gap-4">
-                        <button onclick="navigateTo('products')" 
-                                class="bg-white text-black px-8 h-14 rounded-3xl font-semibold text-lg flex items-center gap-3 hover:scale-105">
-                            <i class="fas fa-mobile-alt"></i>
-                            Khám phá sản phẩm
-                        </button>
-                        <button onclick="showQuoteModal()" 
-                                class="border border-white/30 hover:border-cyan-400 px-8 h-14 rounded-3xl font-semibold text-lg flex items-center gap-3">
-                            <i class="fas fa-handshake"></i>
-                            Yêu cầu báo giá B2B
-                        </button>
-                    </div>
-                    <div class="flex items-center gap-8 mt-12 text-sm">
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-shipping-fast text-cyan-400"></i>
-                            <div>
-                                <div class="font-semibold">Giao hàng nhanh</div>
-                                <div class="text-gray-400">2-5 ngày toàn quốc</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-globe text-cyan-400"></i>
-                            <div>
-                                <div class="font-semibold">Xuất khẩu 15 quốc gia</div>
-                                <div class="text-gray-400">Hỗ trợ B2B quốc tế</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-lock text-cyan-400"></i>
-                            <div>
-                                <div class="font-semibold">Bảo hành chính hãng</div>
-                                <div class="text-gray-400">12-24 tháng</div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- HERO BANNER -->
+    <section id="home" class="hero-bg text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center bg-white/20 text-white text-sm px-4 py-2 rounded-3xl mb-6 backdrop-blur-md">
+                    <span class="bg-white text-[#0ea5e9] px-3 py-1 rounded-3xl mr-2 font-bold">MỚI</span>
+                    Bộ sưu tập Spring 2026
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold logo-font leading-none mb-4">
+                    Thiết bị di động<br>thông minh cho tương lai
+                </h1>
+                <p class="text-xl mb-8 max-w-lg text-white/90">
+                    IMEX - Nơi bạn mua điện thoại, laptop, tablet, tai nghe, máy chơi game với giá tốt nhất và dịch vụ hậu mãi chuyên sâu.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="navigateToSection('shop')" 
+                            class="px-8 py-4 bg-white text-[#0ea5e9] font-semibold rounded-3xl flex items-center gap-2 hover:shadow-xl">
+                        <span>Mua ngay hôm nay</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="watchVideoDemo()" 
+                            class="px-8 py-4 border-2 border-white font-semibold rounded-3xl flex items-center gap-2 hover:bg-white/10">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Xem video</span>
+                    </button>
                 </div>
                 
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="relative">
-                        <img src="https://picsum.photos/id/1015/600/520" alt="iPhone 16 Pro" 
-                             class="rounded-3xl shadow-2xl shadow-cyan-400/30 max-w-[420px] rotate-[-8deg]">
-                        <div class="absolute -top-6 -right-6 bg-white text-black text-sm font-bold px-5 py-2 rounded-3xl shadow-xl flex items-center gap-2">
-                            <span class="text-cyan-400">🔥</span>
-                            BÁN CHẠY NHẤT
+                <!-- Trust badges -->
+                <div class="flex items-center gap-8 mt-12">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-shield-halved text-3xl"></i>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium">Bảo hành 36 tháng</div>
+                            <div class="text-xs text-white/70">Toàn quốc</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-truck text-3xl"></i>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium">Giao hàng 2h</div>
+                            <div class="text-xs text-white/70">Hà Nội - TP.HCM</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-rotate-left text-3xl"></i>
+                        <div class="ml-3">
+                            <div class="text-sm font-medium">Đổi trả 30 ngày</div>
+                            <div class="text-xs text-white/70">Không lý do</div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Featured products -->
-            <div class="mt-16">
-                <div class="flex justify-between items-end mb-8">
-                    <h2 class="text-3xl font-semibold">Sản phẩm nổi bật</h2>
-                    <a onclick="navigateTo('products')" class="text-cyan-400 flex items-center gap-2 text-sm font-medium">
-                        Xem tất cả <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-                <div id="featured-products" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                    <!-- JS will render here -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PRODUCTS SECTION -->
-    <div id="products-section" class="section hidden">
-        <div class="max-w-7xl mx-auto px-6 py-10">
-            <h1 class="text-4xl font-semibold mb-8">Tất cả sản phẩm thiết bị di động</h1>
             
-            <!-- Filters -->
-            <div class="flex flex-wrap gap-4 mb-8">
-                <div class="flex-1 min-w-[280px]">
-                    <div class="relative">
-                        <input id="search-input" 
-                               onkeyup="if(event.key==='Enter') filterProducts()"
-                               type="text" 
-                               placeholder="Tìm kiếm điện thoại, laptop, tai nghe..." 
-                               class="w-full bg-white/10 border border-white/10 rounded-3xl px-6 h-12 text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-400">
-                        <i onclick="filterProducts()" class="fas fa-search absolute right-6 top-1/2 -translate-y-1/2 text-cyan-400"></i>
+            <!-- Hero image -->
+            <div class="relative">
+                <div class="absolute -inset-4 bg-white/10 backdrop-blur-3xl rounded-[4rem] rotate-6"></div>
+                <img src="https://picsum.photos/id/1015/800/600" 
+                     alt="IMEX Hero - iPhone 16 Pro Max" 
+                     class="relative rounded-3xl shadow-2xl w-full object-cover aspect-video">
+                <div class="absolute bottom-8 left-8 bg-white text-[#0ea5e9] px-5 py-3 rounded-3xl shadow-xl flex items-center">
+                    <div class="text-5xl font-bold">16</div>
+                    <div class="ml-3">
+                        <div class="text-sm font-medium">Pro Max</div>
+                        <div class="text-xs">Từ 34.990.000 ₫</div>
+                    </div>
+                </div>
+                <div class="absolute top-8 right-8 bg-white rounded-2xl p-3 shadow-xl flex flex-col items-center text-center text-[#0ea5e9]">
+                    <i class="fa-solid fa-gamepad text-4xl"></i>
+                    <span class="text-xs font-medium mt-1">Gaming<br>Ready</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex justify-between items-baseline mb-8">
+            <h2 class="text-3xl font-bold">Danh mục sản phẩm</h2>
+            <a onclick="showCategoryModal()" class="text-[#0ea5e9] flex items-center gap-1 font-medium">Xem tất cả <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-4" id="category-grid">
+            <!-- JS sẽ render -->
+        </div>
+    </section>
+
+    <!-- DEALS / KHUYẾN MÃI -->
+    <section id="deals" class="bg-gray-50 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between mb-8">
+                <div>
+                    <span class="px-4 py-1 bg-orange-500 text-white text-sm rounded-3xl font-medium">HOT DEALS 🔥</span>
+                    <h2 class="text-3xl font-bold mt-2">Khuyến mãi chỉ trong hôm nay</h2>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm text-gray-500">Kết thúc sau</div>
+                    <div id="countdown" class="text-4xl font-bold text-orange-500">23:59:12</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6" id="deals-grid">
+                <!-- JS render -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- FILTERS -->
+            <div class="lg:w-72 bg-white border rounded-3xl p-6 h-fit sticky top-24">
+                <h3 class="font-semibold text-lg mb-6">Bộ lọc nâng cao</h3>
+                
+                <!-- Search inside filter -->
+                <div class="relative mb-6">
+                    <input id="filter-search" 
+                           onkeyup="if(event.key==='Enter') applyFilters()"
+                           type="text" 
+                           placeholder="Tìm theo tên, model..." 
+                           class="w-full border rounded-3xl pl-10 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400"></i>
+                </div>
+                
+                <!-- Category filter -->
+                <div class="mb-6">
+                    <div class="font-medium mb-3">Danh mục</div>
+                    <div class="space-y-2 text-sm" id="category-filters">
+                        <!-- JS render checkboxes -->
                     </div>
                 </div>
                 
-                <select id="category-filter" onchange="filterProducts()" 
-                        class="bg-white/10 border border-white/10 rounded-3xl px-6 h-12 text-white">
-                    <option value="">Tất cả danh mục</option>
-                    <option value="dien-thoai">Điện thoại</option>
-                    <option value="may-tinh">Máy tính xách tay</option>
-                    <option value="may-tinh-bang">Máy tính bảng</option>
-                    <option value="tai-nghe">Tai nghe</option>
-                    <option value="may-choi-game">Máy chơi game</option>
-                </select>
+                <!-- Brand -->
+                <div class="mb-6">
+                    <div class="font-medium mb-3">Thương hiệu</div>
+                    <div class="flex flex-wrap gap-2" id="brand-filters">
+                        <!-- JS render -->
+                    </div>
+                </div>
                 
-                <div class="flex items-center gap-2 bg-white/10 border border-white/10 rounded-3xl px-6 h-12">
-                    <span class="text-sm text-gray-400">Giá từ</span>
-                    <input id="price-min" type="number" placeholder="5tr" class="bg-transparent w-20 focus:outline-none text-right">
-                    <span class="text-sm text-gray-400">đến</span>
-                    <input id="price-max" type="number" placeholder="50tr" class="bg-transparent w-20 focus:outline-none text-right">
-                    <button onclick="filterProducts()" class="ml-2 text-cyan-400"><i class="fas fa-filter"></i></button>
+                <!-- Price range -->
+                <div>
+                    <div class="font-medium mb-3">Khoảng giá (VND)</div>
+                    <div class="flex gap-4 mb-4">
+                        <input id="price-min" type="text" value="0" 
+                               class="border rounded-3xl w-1/2 text-center py-3 text-sm">
+                        <div class="text-gray-300 self-center">—</div>
+                        <input id="price-max" type="text" value="50000000" 
+                               class="border rounded-3xl w-1/2 text-center py-3 text-sm">
+                    </div>
+                    <input type="range" id="price-range" min="0" max="100000000" value="50000000" step="1000000" class="w-full accent-[#0ea5e9]">
                 </div>
-
-                <button onclick="resetFilters()" 
-                        class="text-sm px-6 border border-white/30 hover:border-white/60 rounded-3xl flex items-center gap-2">
-                    <i class="fas fa-redo"></i> Reset
+                
+                <button onclick="applyFilters()" 
+                        class="mt-8 w-full bg-[#0ea5e9] text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-filter"></i>
+                    ÁP DỤNG BỘ LỌC
                 </button>
-
-                <div class="ml-auto flex items-center text-sm font-medium">
-                    <span id="result-count" class="text-gray-400 mr-3">12 sản phẩm</span>
-                    <span onclick="switchRole()" class="cursor-pointer flex items-center gap-2 bg-cyan-400/10 text-cyan-400 px-5 h-10 rounded-3xl">
-                        <i class="fas fa-exchange-alt"></i>
-                        <span id="current-role-filter">Chế độ: B2C</span>
-                    </span>
+                
+                <button onclick="resetFilters()" class="mt-3 w-full text-gray-400 hover:text-gray-600 py-2 text-sm">Xóa tất cả bộ lọc</button>
+            </div>
+            
+            <!-- PRODUCT GRID -->
+            <div class="flex-1">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="text-lg font-medium" id="result-count">Tất cả sản phẩm <span class="text-[#0ea5e9]">(124)</span></div>
+                    
+                    <select onchange="sortProducts(this.value)" class="border rounded-3xl px-5 py-3 text-sm focus:outline-none">
+                        <option value="price-low">Giá tăng dần</option>
+                        <option value="price-high">Giá giảm dần</option>
+                        <option value="rating" selected>Đánh giá cao nhất</option>
+                        <option value="name">Tên A → Z</option>
+                    </select>
+                </div>
+                
+                <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- JS render sản phẩm -->
                 </div>
             </div>
-
-            <!-- Product grid -->
-            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                <!-- JS renders cards here -->
-            </div>
         </div>
-    </div>
-
-    <!-- CATEGORIES SECTION -->
-    <div id="categories-section" class="section hidden max-w-7xl mx-auto px-6 py-10">
-        <h1 class="text-4xl font-semibold mb-8">Danh mục sản phẩm</h1>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            <div onclick="selectCategory('dien-thoai')" class="bg-white/5 hover:bg-white/10 rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer">
-                <div class="text-6xl mb-6">📱</div>
-                <h3 class="text-2xl font-semibold">Điện thoại</h3>
-                <p class="text-cyan-400 text-sm mt-2">iPhone, Samsung, Xiaomi...</p>
-            </div>
-            <div onclick="selectCategory('may-tinh')" class="bg-white/5 hover:bg-white/10 rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer">
-                <div class="text-6xl mb-6">💻</div>
-                <h3 class="text-2xl font-semibold">Máy tính xách tay</h3>
-                <p class="text-cyan-400 text-sm mt-2">MacBook, Dell, HP, ASUS...</p>
-            </div>
-            <div onclick="selectCategory('may-tinh-bang')" class="bg-white/5 hover:bg-white/10 rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer">
-                <div class="text-6xl mb-6">📟</div>
-                <h3 class="text-2xl font-semibold">Máy tính bảng</h3>
-                <p class="text-cyan-400 text-sm mt-2">iPad, Galaxy Tab, Lenovo...</p>
-            </div>
-            <div onclick="selectCategory('tai-nghe')" class="bg-white/5 hover:bg-white/10 rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer">
-                <div class="text-6xl mb-6">🎧</div>
-                <h3 class="text-2xl font-semibold">Tai nghe</h3>
-                <p class="text-cyan-400 text-sm mt-2">AirPods, Sony, Bose...</p>
-            </div>
-            <div onclick="selectCategory('may-choi-game')" class="bg-white/5 hover:bg-white/10 rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer">
-                <div class="text-6xl mb-6">🎮</div>
-                <h3 class="text-2xl font-semibold">Máy chơi game</h3>
-                <p class="text-cyan-400 text-sm mt-2">Nintendo Switch, Steam Deck...</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ORDERS SECTION -->
-    <div id="orders-section" class="section hidden max-w-7xl mx-auto px-6 py-10">
-        <h1 class="text-4xl font-semibold mb-6">Đơn hàng của bạn</h1>
-        <div id="order-list" class="space-y-6">
-            <!-- JS renders orders -->
-        </div>
-    </div>
+    </section>
 
     <!-- PRODUCT DETAIL MODAL -->
-    <div id="product-modal" onclick="if(event.target.id==='product-modal')hideModal()" 
-         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center p-6">
+    <div onclick="if(event.target.id === 'product-modal') hideProductModal()" 
+         id="product-modal" 
+         class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
         <div onclick="event.stopImmediatePropagation()" 
-             class="modal bg-gray-900 max-w-2xl w-full rounded-3xl overflow-hidden">
-            <div class="flex flex-col md:flex-row">
-                <div id="modal-image" class="md:w-2/5 bg-gradient-to-br from-gray-800 to-black p-8 flex items-center justify-center text-8xl">
+             class="bg-white max-w-5xl w-full rounded-3xl modal overflow-hidden">
+            <div class="flex">
+                <!-- Left image -->
+                <div class="flex-1 bg-gray-50 p-8 flex items-center justify-center" id="modal-image">
                 </div>
-                <div class="md:w-3/5 p-8">
-                    <div id="modal-category-badge" class="inline-block text-xs px-4 py-1 bg-cyan-400 text-black rounded-3xl font-medium mb-2"></div>
-                    <h2 id="modal-name" class="text-3xl font-semibold mb-2"></h2>
-                    <div class="flex items-baseline gap-3 mb-6">
-                        <span id="modal-price" class="text-4xl font-bold text-cyan-400"></span>
-                        <span id="modal-original-price" class="line-through text-gray-400 text-xl"></span>
-                        <span id="modal-role-label" class="text-xs bg-amber-400 text-black px-3 py-px rounded-full"></span>
-                    </div>
-                    <p id="modal-description" class="text-gray-300 mb-8"></p>
-                    
-                    <!-- B2B special -->
-                    <div id="b2b-options" class="hidden bg-amber-400/10 border border-amber-400/30 rounded-3xl p-5 mb-8">
-                        <div class="flex items-center justify-between text-amber-400 mb-4 text-sm">
-                            <span class="font-medium">Chế độ B2B - Giá sỉ</span>
-                            <span id="b2b-quantity-label"></span>
+                
+                <!-- Right content -->
+                <div class="flex-1 p-8">
+                    <div class="flex justify-between">
+                        <div>
+                            <span id="modal-brand" class="px-4 py-1 text-xs font-bold bg-[#0ea5e9] text-white rounded-3xl"></span>
+                            <h2 id="modal-name" class="text-3xl font-bold mt-2"></h2>
                         </div>
-                        <input id="bulk-quantity" type="number" value="10" min="5" 
-                               class="w-full h-12 bg-transparent border border-amber-400/30 rounded-3xl px-6 text-center text-3xl font-semibold">
-                        <button onclick="addBulkToCart()" 
-                                class="mt-4 w-full bg-amber-400 hover:bg-amber-300 text-black font-semibold h-12 rounded-3xl">
-                            Yêu cầu báo giá sỉ
+                        <button onclick="hideProductModal()" class="text-3xl text-gray-300 hover:text-gray-600">✕</button>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mt-4">
+                        <div id="modal-rating" class="flex text-yellow-400"></div>
+                        <span id="modal-review-count" class="text-sm text-gray-400"></span>
+                    </div>
+                    
+                    <div id="modal-price" class="text-4xl font-bold text-[#0ea5e9] mt-2"></div>
+                    
+                    <!-- Specs -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Thông số kỹ thuật</h4>
+                        <table id="modal-specs" class="w-full text-sm"></table>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div id="modal-description" class="mt-8 text-gray-600 leading-relaxed"></div>
+                    
+                    <!-- Quantity & Add to cart -->
+                    <div class="mt-8 flex items-center gap-6">
+                        <div class="flex border rounded-3xl items-center">
+                            <button onclick="changeQty(-1)" class="px-5 py-4 text-xl font-semibold">-</button>
+                            <input id="modal-qty" type="text" value="1" class="w-12 text-center font-medium focus:outline-none">
+                            <button onclick="changeQty(1)" class="px-5 py-4 text-xl font-semibold">+</button>
+                        </div>
+                        
+                        <button onclick="addCurrentToCart()" 
+                                class="flex-1 py-4 bg-[#0ea5e9] text-white font-semibold rounded-3xl flex justify-center items-center gap-3">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            THÊM VÀO GIỎ HÀNG
+                        </button>
+                        
+                        <button onclick="toggleWishlistFromModal()" 
+                                class="text-3xl px-4">
+                            <i id="modal-wishlist-icon" class="fa-solid fa-heart text-gray-300"></i>
                         </button>
                     </div>
                     
-                    <div class="flex gap-4">
-                        <button onclick="addCurrentProductToCart()" 
-                                class="flex-1 bg-cyan-400 text-black h-14 rounded-3xl text-lg font-semibold flex items-center justify-center gap-3">
-                            <i class="fas fa-cart-plus"></i>
-                            Thêm vào giỏ hàng
-                        </button>
-                        <button onclick="hideModal()" 
-                                class="flex-1 border border-white/30 hover:bg-white/10 h-14 rounded-3xl text-lg font-semibold">
-                            Đóng
-                        </button>
+                    <!-- Reviews -->
+                    <div class="mt-12 border-t pt-8">
+                        <h4 class="font-semibold mb-4 flex justify-between">
+                            <span>Đánh giá từ khách hàng</span>
+                            <span onclick="showReviewForm()" class="text-[#0ea5e9] text-sm cursor-pointer">Viết đánh giá +</span>
+                        </h4>
+                        <div id="modal-reviews" class="space-y-6 max-h-60 overflow-y-auto">
+                            <!-- JS render -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- CART MODAL -->
-    <div id="cart-modal" onclick="if(event.target.id==='cart-modal')hideCart()" 
-         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-end md:items-center justify-center p-4">
+    <!-- CART DRAWER -->
+    <div onclick="if(event.target.id === 'cart-drawer') toggleCart()" 
+         id="cart-drawer" 
+         class="hidden fixed inset-0 bg-black/50 z-[110] flex justify-end">
         <div onclick="event.stopImmediatePropagation()" 
-             class="modal bg-gray-900 w-full max-w-lg rounded-3xl">
-            <div class="p-6 border-b border-white/10 flex justify-between items-center">
-                <h3 class="text-2xl font-semibold">Giỏ hàng (<span id="cart-items-count">0</span>)</h3>
-                <i onclick="hideCart()" class="fas fa-times text-2xl cursor-pointer"></i>
+             class="bg-white w-full max-w-md h-full cart-slide shadow-2xl flex flex-col">
+            <div class="px-6 py-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-semibold">Giỏ hàng của bạn</h3>
+                <button onclick="toggleCart()" class="text-4xl leading-none">×</button>
             </div>
             
-            <div id="cart-items" class="max-h-[420px] overflow-auto p-6 space-y-6">
-                <!-- JS renders cart items -->
+            <div id="cart-items" class="flex-1 overflow-auto px-6 py-4 space-y-6">
+                <!-- JS render cart items -->
             </div>
             
-            <div class="p-6 border-t border-white/10">
-                <div class="flex justify-between text-xl mb-6">
-                    <span>Tổng tiền:</span>
-                    <span id="cart-total" class="font-bold text-cyan-400">0 ₫</span>
+            <div class="p-6 border-t">
+                <div class="flex justify-between text-lg mb-2">
+                    <span>Tạm tính</span>
+                    <span id="cart-subtotal" class="font-semibold">0 ₫</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-500 mb-6">
+                    <span>Phí vận chuyển</span>
+                    <span class="text-emerald-500">MIỄN PHÍ</span>
                 </div>
                 
-                <button onclick="checkout()" 
-                        class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black h-16 rounded-3xl text-2xl font-semibold flex items-center justify-center gap-4">
-                    <span>Thanh toán ngay</span>
-                    <i class="fas fa-credit-card"></i>
+                <div class="flex justify-between text-2xl font-bold mb-6">
+                    <span>Tổng cộng</span>
+                    <span id="cart-total" class="text-[#0ea5e9]">0 ₫</span>
+                </div>
+                
+                <!-- Coupon -->
+                <div class="flex gap-3 mb-6">
+                    <input id="coupon-input" placeholder="Mã giảm giá" class="flex-1 border rounded-3xl px-5 py-3 text-sm">
+                    <button onclick="applyCoupon()" class="px-8 bg-gray-900 text-white rounded-3xl font-medium">Áp dụng</button>
+                </div>
+                
+                <button onclick="proceedToCheckout()" 
+                        class="w-full py-5 text-lg font-semibold bg-[#0ea5e9] text-white rounded-3xl flex items-center justify-center gap-3">
+                    TIẾN HÀNH THANH TOÁN
+                    <i class="fa-solid fa-credit-card"></i>
                 </button>
                 
-                <div onclick="hideCart()" class="text-center text-gray-400 text-sm mt-6 cursor-pointer">Tiếp tục mua sắm</div>
+                <p class="text-center text-xs text-gray-400 mt-6">Hoặc thanh toán sau khi nhận hàng</p>
             </div>
         </div>
     </div>
 
-    <!-- USER / ROLE MODAL -->
-    <div id="user-modal" onclick="if(event.target.id==='user-modal')hideUserModal()" 
-         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center p-6">
-        <div onclick="event.stopImmediatePropagation()" class="modal bg-gray-900 w-full max-w-md rounded-3xl p-8">
-            <h2 class="text-3xl font-semibold mb-6">Tài khoản của bạn</h2>
-            
-            <div class="flex items-center gap-4 mb-8">
-                <div class="text-7xl">👤</div>
-                <div>
-                    <div id="modal-user-name" class="text-2xl font-semibold">Khách hàng</div>
-                    <div id="modal-user-type" class="text-cyan-400"></div>
-                </div>
-            </div>
-            
-            <div class="space-y-3 mb-8">
-                <div onclick="switchRole()" class="flex justify-between items-center border border-white/10 hover:border-cyan-400 p-4 rounded-3xl cursor-pointer">
-                    <div class="flex items-center gap-4">
-                        <i class="fas fa-exchange-alt text-xl"></i>
+    <!-- ACCOUNT MODAL -->
+    <div onclick="if(event.target.id === 'account-modal') toggleAccountModal()" 
+         id="account-modal" 
+         class="hidden fixed inset-0 bg-black/60 z-[120] items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-lg w-full mx-4 modal">
+            <div class="p-8">
+                <h2 class="text-3xl font-bold mb-2">Xin chào!</h2>
+                <p class="text-gray-500">Đăng nhập hoặc tạo tài khoản IMEX</p>
+                
+                <div id="account-logged-in" class="hidden">
+                    <div class="mt-8 flex items-center gap-4">
+                        <i class="fa-solid fa-circle-user text-6xl text-[#0ea5e9]"></i>
                         <div>
-                            <div class="font-medium">Chuyển đổi loại tài khoản</div>
-                            <div class="text-sm text-gray-400">B2C ↔ B2B</div>
+                            <div id="logged-name" class="font-semibold text-xl"></div>
+                            <div id="logged-email" class="text-gray-500"></div>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right"></i>
-                </div>
-                
-                <div class="flex justify-between items-center border border-white/10 hover:border-cyan-400 p-4 rounded-3xl cursor-pointer">
-                    <div class="flex items-center gap-4">
-                        <i class="fas fa-history text-xl"></i>
-                        <div>
-                            <div class="font-medium">Lịch sử đơn hàng</div>
+                    
+                    <div class="mt-10 space-y-6">
+                        <div onclick="showOrderHistory()" class="flex justify-between items-center cursor-pointer hover:bg-gray-50 rounded-3xl p-4">
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-receipt"></i>
+                                <span>Lịch sử đơn hàng</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div onclick="showWishlist()" class="flex justify-between items-center cursor-pointer hover:bg-gray-50 rounded-3xl p-4">
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>Danh sách yêu thích</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div onclick="logout()" class="flex justify-between items-center cursor-pointer hover:bg-gray-50 rounded-3xl p-4 text-red-500">
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Đăng xuất</span>
+                            </div>
                         </div>
                     </div>
-                    <i onclick="hideUserModal();navigateTo('orders')" class="fas fa-chevron-right"></i>
                 </div>
                 
-                <div onclick="logout()" class="flex justify-between items-center border border-white/10 hover:border-red-400 p-4 rounded-3xl cursor-pointer text-red-400">
-                    <div class="flex items-center gap-4">
-                        <i class="fas fa-sign-out-alt text-xl"></i>
-                        <div class="font-medium">Đăng xuất</div>
-                    </div>
+                <!-- Login form -->
+                <div id="account-login-form">
+                    <input id="login-email" type="email" placeholder="Email" value="demo@imex.vn" class="w-full mt-8 border rounded-3xl py-5 px-6">
+                    <input id="login-pass" type="password" placeholder="Mật khẩu" value="123456" class="w-full mt-4 border rounded-3xl py-5 px-6">
+                    <button onclick="fakeLogin()" class="w-full mt-8 py-5 bg-[#0ea5e9] text-white rounded-3xl font-semibold">ĐĂNG NHẬP</button>
+                    <p onclick="fakeLogin()" class="text-center text-[#0ea5e9] mt-6 cursor-pointer text-sm">Chưa có tài khoản? Đăng ký ngay (demo)</p>
                 </div>
             </div>
-            
-            <button onclick="hideUserModal()" class="w-full py-4 text-gray-400">Đóng</button>
         </div>
     </div>
 
-    <!-- B2B QUOTE MODAL -->
-    <div id="quote-modal" onclick="if(event.target.id==='quote-modal')hideQuoteModal()" 
-         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center p-6">
-        <div onclick="event.stopImmediatePropagation()" class="modal bg-gray-900 max-w-lg w-full rounded-3xl p-8">
-            <h2 class="text-3xl font-semibold mb-2">Yêu cầu báo giá B2B</h2>
-            <p class="text-gray-400 mb-8">Nhập thông tin để đội ngũ IMEX liên hệ báo giá sỉ ngay hôm nay</p>
-            
-            <div class="space-y-6">
-                <div>
-                    <label class="text-sm text-gray-400 block mb-2">Tên công ty / Doanh nghiệp</label>
-                    <input id="company-name" type="text" value="Công ty TNHH ABC Electronics" 
-                           class="w-full h-12 bg-white/10 border border-white/10 rounded-3xl px-6">
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-sm text-gray-400 block mb-2">Số điện thoại</label>
-                        <input type="tel" value="0987 654 321" class="w-full h-12 bg-white/10 border border-white/10 rounded-3xl px-6">
-                    </div>
-                    <div>
-                        <label class="text-sm text-gray-400 block mb-2">Email</label>
-                        <input type="email" value="sales@abc.vn" class="w-full h-12 bg-white/10 border border-white/10 rounded-3xl px-6">
-                    </div>
-                </div>
-                <div>
-                    <label class="text-sm text-gray-400 block mb-2">Sản phẩm quan tâm</label>
-                    <textarea id="quote-products" rows="3" class="w-full bg-white/10 border border-white/10 rounded-3xl px-6 py-4">iPhone 16 Pro Max x 50 chiếc, AirPods Pro x 100 chiếc</textarea>
-                </div>
+    <!-- COMPARE MODAL -->
+    <div onclick="if(event.target.id === 'compare-modal') hideCompareModal()" 
+         id="compare-modal" 
+         class="hidden fixed inset-0 bg-black/60 z-[130] flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-6xl rounded-3xl modal p-8">
+            <h2 class="text-3xl font-bold mb-6">So sánh sản phẩm</h2>
+            <div id="compare-content" class="grid grid-cols-3 gap-8">
+                <!-- JS render -->
             </div>
-            
-            <button onclick="submitQuote()" 
-                    class="mt-8 w-full bg-gradient-to-r from-amber-400 to-yellow-400 text-black h-14 rounded-3xl font-semibold text-lg">
-                Gửi yêu cầu báo giá ngay
-            </button>
-            <p class="text-center text-xs text-gray-400 mt-6">Chúng tôi sẽ liên hệ trong vòng 30 phút trong giờ hành chính</p>
+            <button onclick="hideCompareModal()" class="mt-8 mx-auto block px-10 py-3 border rounded-3xl">Đóng</button>
         </div>
     </div>
 
-    <footer class="bg-black border-t border-white/10 py-8 text-center text-xs text-gray-400">
-        <div class="max-w-7xl mx-auto px-6">
-            © 2026 IMEX Vietnam • Nền tảng Thương mại điện tử thiết bị di động B2B &amp; B2C<br>
-            Nhập khẩu trực tiếp • Xuất khẩu quốc tế • Hỗ trợ logistics toàn cầu
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-16 grid md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-9 h-9 bg-[#0ea5e9] rounded-2xl flex items-center justify-center text-3xl">📱</div>
+                    <div class="logo-font text-4xl">IMEX</div>
+                </div>
+                <p class="max-w-sm text-gray-400">Nền tảng thương mại điện tử chuyên sâu về thiết bị di động hiện đại nhất Việt Nam. Hơn 10.000 sản phẩm chính hãng.</p>
+                
+                <div class="mt-10 flex gap-6">
+                    <i class="fa-brands fa-facebook text-3xl cursor-pointer"></i>
+                    <i class="fa-brands fa-tiktok text-3xl cursor-pointer"></i>
+                    <i class="fa-brands fa-youtube text-3xl cursor-pointer"></i>
+                    <i class="fa-brands fa-instagram text-3xl cursor-pointer"></i>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="uppercase text-xs tracking-widest mb-6">Công ty</div>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li>Về IMEX</li>
+                    <li>Tuyển dụng</li>
+                    <li>Blog công nghệ</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="uppercase text-xs tracking-widest mb-6">Hỗ trợ</div>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li>Chính sách bảo hành</li>
+                    <li>Chính sách đổi trả</li>
+                    <li>Giao hàng &amp; thanh toán</li>
+                    <li>Hướng dẫn mua hàng</li>
+                    <li>AI tư vấn sản phẩm</li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-3">
+                <div class="uppercase text-xs tracking-widest mb-6">Đăng ký nhận ưu đãi</div>
+                <div class="relative">
+                    <input type="email" placeholder="Email của bạn" class="w-full py-6 px-6 rounded-3xl text-gray-900">
+                    <button onclick="subscribeNewsletter()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-[#0ea5e9] text-white px-8 py-3 rounded-3xl">Đăng ký</button>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">Nhận ngay voucher 500.000 ₫ cho đơn đầu tiên</p>
+            </div>
+        </div>
+        
+        <div class="text-center text-xs text-gray-500 py-8 border-t border-gray-800 mt-12">
+            © 2026 IMEX. All Rights Reserved. Made with ❤️ for Vietnamese tech lovers.
         </div>
     </footer>
 
     <script>
-        // ================== GLOBAL VARIABLES ==================
-        let currentRole = 'B2C' // 'B2C' or 'B2B'
-        let currentUser = { name: 'Nguyễn Văn A', type: 'B2C' }
+        // Tailwind script initialization
+        function initTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#0ea5e9'
+                                }
+                            }
+                        }
+                    }
+                },
+                theme(config) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...config
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        extend: {}
+                    }
+                }
+            }
+        }
         
-        let cart = JSON.parse(localStorage.getItem('imex_cart')) || []
-        
-        let products = [
+        // Global data
+        let PRODUCTS = [
             {
                 id: 1,
-                name: "iPhone 16 Pro Max 256GB",
+                name: "iPhone 16 Pro Max",
                 category: "dien-thoai",
-                price: 32990000,
-                originalPrice: 35990000,
-                description: "Chip A18 Pro, camera 48MP, Titanium. Nhập khẩu Mỹ chính hãng.",
-                emoji: "📱",
-                stock: 124
+                brand: "Apple",
+                price: 34990000,
+                rating: 4.9,
+                image: "https://picsum.photos/id/1015/600/600",
+                specs: {
+                    "Màn hình": "6.9 inch Super Retina XDR",
+                    "Chip": "A18 Pro",
+                    "RAM": "8 GB",
+                    "Bộ nhớ": "256 GB",
+                    "Camera": "48MP Fusion"
+                },
+                description: "Siêu phẩm flagship Apple 2026 với chip A18 Pro mạnh mẽ, camera AI 48MP và thời lượng pin lên đến 35 giờ.",
+                inStock: true,
+                reviews: [
+                    { user: "Nguyễn Văn A", rating: 5, comment: "Máy cực mượt, camera siêu nét!" },
+                    { user: "Trần Thị B", rating: 5, comment: "Pin trâu, sạc nhanh 45W" }
+                ]
             },
             {
                 id: 2,
                 name: "Samsung Galaxy S25 Ultra",
                 category: "dien-thoai",
+                brand: "Samsung",
                 price: 28990000,
-                originalPrice: 31990000,
-                description: "Màn hình Dynamic AMOLED 2X 6.8 inch, bút S Pen. Xuất xứ Hàn Quốc.",
-                emoji: "📱",
-                stock: 87
+                rating: 4.8,
+                image: "https://picsum.photos/id/201/600/600",
+                specs: {
+                    "Màn hình": "6.8 inch Dynamic AMOLED 2X",
+                    "Chip": "Snapdragon 8 Elite",
+                    "RAM": "16 GB",
+                    "Bộ nhớ": "512 GB",
+                    "Camera": "200MP"
+                },
+                description: "Điện thoại Android cao cấp nhất với bút S Pen tích hợp và camera zoom 100x.",
+                inStock: true,
+                reviews: [
+                    { user: "Lê Văn C", rating: 5, comment: "Màn hình đẹp nhất từng dùng" }
+                ]
             },
             {
                 id: 3,
-                name: "MacBook Air M3 13 inch",
+                name: "MacBook Air M3 13\"",
                 category: "may-tinh",
+                brand: "Apple",
                 price: 28990000,
-                originalPrice: 32990000,
-                description: "Chip Apple M3, pin 18 giờ. Nhập khẩu trực tiếp từ Mỹ.",
-                emoji: "💻",
-                stock: 43
+                rating: 4.7,
+                image: "https://picsum.photos/id/251/600/600",
+                specs: {
+                    "CPU": "Apple M3 8-core",
+                    "RAM": "16 GB",
+                    "SSD": "512 GB",
+                    "Màn hình": "13.6 inch Liquid Retina"
+                },
+                description: "Laptop mỏng nhẹ, pin 18 giờ, hiệu năng mạnh mẽ cho công việc và giải trí.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 4,
-                name: "iPad Pro M4 11 inch WiFi",
+                name: "iPad Pro M4 13 inch",
                 category: "may-tinh-bang",
-                price: 22990000,
-                originalPrice: 24990000,
-                description: "Màn hình Ultra Retina XDR, chip M4 siêu mạnh.",
-                emoji: "📟",
-                stock: 66
+                brand: "Apple",
+                price: 25990000,
+                rating: 5,
+                image: "https://picsum.photos/id/29/600/600",
+                specs: {
+                    "Màn hình": "13 inch Ultra Retina XDR",
+                    "Chip": "M4",
+                    "RAM": "16 GB",
+                    "Bộ nhớ": "1 TB"
+                },
+                description: "Máy tính bảng mạnh nhất thế giới, thay thế hoàn hảo cho laptop.",
+                inStock: false,
+                reviews: []
             },
             {
                 id: 5,
-                name: "AirPods Pro 2 (2024)",
+                name: "Sony WH-1000XM5",
                 category: "tai-nghe",
-                price: 5990000,
-                originalPrice: 6990000,
-                description: "Âm thanh không gian, chống ồn chủ động. Nhập khẩu Apple Store.",
-                emoji: "🎧",
-                stock: 312
+                brand: "Sony",
+                price: 7990000,
+                rating: 4.9,
+                image: "https://picsum.photos/id/866/600/600",
+                specs: {
+                    "Loại": "Over-ear",
+                    "ANC": "Có",
+                    "Thời lượng pin": "30 giờ",
+                    "Bluetooth": "5.3"
+                },
+                description: "Tai nghe chống ồn tốt nhất 2026, âm thanh studio chất lượng.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 6,
-                name: "Sony WH-1000XM5",
-                category: "tai-nghe",
-                price: 7990000,
-                originalPrice: 8990000,
-                description: "Tai nghe chống ồn tốt nhất thế giới 2025.",
-                emoji: "🎧",
-                stock: 54
+                name: "Steam Deck OLED 512GB",
+                category: "may-choi-game",
+                brand: "Valve",
+                price: 13990000,
+                rating: 4.6,
+                image: "https://picsum.photos/id/1005/600/600",
+                specs: {
+                    "Màn hình": "7.4 inch OLED 120Hz",
+                    "CPU": "AMD Ryzen",
+                    "RAM": "16 GB",
+                    "Lưu trữ": "512 GB SSD"
+                },
+                description: "Máy chơi game cầm tay thế hệ mới, chạy được mọi game PC.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 7,
-                name: "Nintendo Switch OLED",
-                category: "may-choi-game",
-                price: 7990000,
-                originalPrice: 8990000,
-                description: "Màn hình OLED 7 inch, chơi game cầm tay & TV.",
-                emoji: "🎮",
-                stock: 92
+                name: "Xiaomi 14T Pro",
+                category: "dien-thoai",
+                brand: "Xiaomi",
+                price: 14990000,
+                rating: 4.5,
+                image: "https://picsum.photos/id/133/600/600",
+                specs: {
+                    "Màn hình": "6.67 inch 144Hz",
+                    "Chip": "Dimensity 9300+",
+                    "Camera": "Leica 50MP"
+                },
+                description: "Flagship giá rẻ với camera Leica và sạc 120W.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 8,
-                name: "Steam Deck OLED 512GB",
-                category: "may-choi-game",
-                price: 13990000,
-                originalPrice: 15990000,
-                description: "Máy chơi game PC cầm tay Valve. Nhập khẩu Châu Âu.",
-                emoji: "🎮",
-                stock: 31
+                name: "Dell XPS 14",
+                category: "may-tinh",
+                brand: "Dell",
+                price: 44990000,
+                rating: 4.8,
+                image: "https://picsum.photos/id/160/600/600",
+                specs: {
+                    "CPU": "Intel Core Ultra 7",
+                    "Màn hình": "14 inch 3.2K OLED"
+                },
+                description: "Laptop doanh nhân cao cấp, thiết kế sang trọng.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 9,
-                name: "Dell XPS 14 2025",
-                category: "may-tinh",
-                price: 44990000,
-                originalPrice: 49990000,
-                description: "Laptop cao cấp Intel Ultra 7, màn hình 3.2K OLED.",
-                emoji: "💻",
-                stock: 19
+                name: "AirPods Max 2026",
+                category: "tai-nghe",
+                brand: "Apple",
+                price: 14990000,
+                rating: 4.9,
+                image: "https://picsum.photos/id/201/600/600",
+                specs: {
+                    "ANC": "Tối ưu",
+                    "Pin": "30 giờ",
+                    "Spatial Audio": "Có"
+                },
+                description: "Tai nghe over-ear cao cấp nhất nhà Apple.",
+                inStock: true,
+                reviews: []
             },
             {
                 id: 10,
-                name: "Galaxy Tab S10 Ultra",
-                category: "may-tinh-bang",
-                price: 23990000,
-                originalPrice: 26990000,
-                description: "Màn hình 14.6 inch, bút S Pen đi kèm.",
-                emoji: "📟",
-                stock: 28
+                name: "ASUS ROG Ally X",
+                category: "may-choi-game",
+                brand: "ASUS",
+                price: 18990000,
+                rating: 4.7,
+                image: "https://picsum.photos/id/1005/600/600",
+                specs: {
+                    "Màn hình": "7 inch 120Hz",
+                    "CPU": "Ryzen Z1 Extreme"
+                },
+                description: "Máy chơi game handheld mạnh mẽ, hỗ trợ Windows 11.",
+                inStock: true,
+                reviews: []
             }
         ]
         
-        let orders = JSON.parse(localStorage.getItem('imex_orders')) || [
-            {
-                id: "IMX-20250401-7843",
-                date: "2025-04-01",
-                status: "Đã giao",
-                total: 68980000,
-                items: ["iPhone 16 Pro Max", "AirPods Pro 2"]
-            }
-        ]
-        
+        let CART = []
+        let WISHLIST = []
+        let COMPARE_LIST = []
+        let currentUser = null
         let currentProduct = null
         
-        // ================== TAILWIND CONFIG ==================
-        function initTailwind() {
-            tailwind.config = {
-                content: [],
-                theme: {
-                    extend: {}
-                }
-            }
-        }
-        
-        // ================== UTILITY FUNCTIONS ==================
-        function formatPrice(price) {
-            return new Intl.NumberFormat('vi-VN').format(price) + ' ₫'
-        }
-        
-        function getB2BPrice(price) {
-            return Math.round(price * 0.78) // Giá sỉ B2B giảm ~22%
-        }
-        
-        function saveCart() {
-            localStorage.setItem('imex_cart', JSON.stringify(cart))
-        }
-        
-        function saveOrders() {
-            localStorage.setItem('imex_orders', JSON.stringify(orders))
-        }
-        
-        // ================== RENDER FUNCTIONS ==================
-        function renderFeatured() {
-            const container = document.getElementById('featured-products')
-            container.innerHTML = ''
+        // Render categories
+        function renderCategories() {
+            const categories = [
+                { name: "Điện thoại", icon: "📱", count: 48, slug: "dien-thoai" },
+                { name: "Máy tính xách tay", icon: "💻", count: 32, slug: "may-tinh" },
+                { name: "Máy tính bảng", icon: "📟", count: 19, slug: "may-tinh-bang" },
+                { name: "Tai nghe & Âm thanh", icon: "🎧", count: 25, slug: "tai-nghe" },
+                { name: "Máy chơi game", icon: "🎮", count: 14, slug: "may-choi-game" },
+                { name: "Phụ kiện", icon: "🔌", count: 67, slug: "phu-kien" }
+            ]
             
-            const featured = products.slice(0, 6)
+            const html = categories.map(cat => `
+                <div onclick="filterByCategory('${cat.slug}')" 
+                     class="group bg-white border hover:border-[#0ea5e9] rounded-3xl p-6 text-center cursor-pointer">
+                    <div class="text-5xl mb-4 group-active:scale-110">${cat.icon}</div>
+                    <div class="font-semibold">${cat.name}</div>
+                    <div class="text-xs text-gray-400">${cat.count} sản phẩm</div>
+                </div>
+            `).join('')
             
-            featured.forEach(product => {
-                const card = document.createElement('div')
-                card.className = `product-card bg-white/5 border border-white/10 rounded-3xl p-4 cursor-pointer`
-                card.innerHTML = `
-                    <div class="text-6xl mb-6 text-center">${product.emoji}</div>
-                    <h4 class="font-semibold text-base mb-1 line-clamp-2">${product.name}</h4>
-                    <div class="flex justify-between items-baseline mt-4">
-                        <div class="text-cyan-400 font-bold">${formatPrice(currentRole === 'B2B' ? getB2BPrice(product.price) : product.price)}</div>
-                        ${currentRole === 'B2B' ? `<span class="text-[10px] bg-amber-400 text-black px-2 rounded">SỈ</span>` : ''}
-                    </div>
-                `
-                card.onclick = () => showProductModal(product)
-                container.appendChild(card)
+            document.getElementById('category-grid').innerHTML = html
+        }
+        
+        // Render brand filters
+        function renderBrandFilters() {
+            const brands = ["Apple", "Samsung", "Xiaomi", "Sony", "Dell", "ASUS", "Valve"]
+            let html = ''
+            brands.forEach(brand => {
+                html += `
+                <label onclick="toggleBrand(this)" class="cursor-pointer inline-flex items-center bg-gray-100 hover:bg-[#0ea5e9] hover:text-white px-5 py-2 rounded-3xl text-sm">
+                    <input type="checkbox" class="hidden" value="${brand}">
+                    ${brand}
+                </label>`
             })
+            document.getElementById('brand-filters').innerHTML = html
         }
         
-        function renderProductGrid(filteredProducts) {
-            const grid = document.getElementById('product-grid')
-            grid.innerHTML = ''
-            
-            if (filteredProducts.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-16 text-gray-400">Không tìm thấy sản phẩm nào 😢</div>`
-                return
+        function toggleBrand(el) {
+            const checkbox = el.querySelector('input')
+            checkbox.checked = !checkbox.checked
+            if (checkbox.checked) {
+                el.classList.add('!bg-[#0ea5e9]', '!text-white')
+            } else {
+                el.classList.remove('!bg-[#0ea5e9]', '!text-white')
             }
-            
-            document.getElementById('result-count').textContent = `${filteredProducts.length} sản phẩm`
+        }
+        
+        // Render category filters (checkboxes)
+        function renderCategoryFilters() {
+            const cats = [
+                {label: "Điện thoại", value: "dien-thoai"},
+                {label: "Máy tính xách tay", value: "may-tinh"},
+                {label: "Máy tính bảng", value: "may-tinh-bang"},
+                {label: "Tai nghe", value: "tai-nghe"},
+                {label: "Máy chơi game", value: "may-choi-game"}
+            ]
+            let html = ''
+            cats.forEach(cat => {
+                html += `
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" value="${cat.value}" class="accent-[#0ea5e9]">
+                    <span>${cat.label}</span>
+                </label>`
+            })
+            document.getElementById('category-filters').innerHTML = html
+        }
+        
+        // Render products
+        function renderProducts(filteredProducts) {
+            const container = document.getElementById('product-grid')
+            let html = ''
             
             filteredProducts.forEach(product => {
-                const priceToShow = currentRole === 'B2B' ? getB2BPrice(product.price) : product.price
-                
-                const cardHTML = `
-                <div onclick="showProductModalFromGrid(${product.id})" class="product-card bg-white/5 border border-white/10 rounded-3xl overflow-hidden cursor-pointer">
-                    <div class="h-40 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center text-8xl border-b border-white/10">
-                        ${product.emoji}
+                html += `
+                <div onclick="showProductDetail(${product.id})" class="product-card bg-white border rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full aspect-square object-cover">
+                        ${!product.inStock ? `<div class="absolute top-4 right-4 bg-red-500 text-white text-xs px-4 py-1 rounded-3xl">Hết hàng</div>` : ''}
+                        <button onclick="event.stopImmediatePropagation(); toggleWishlist(${product.id});" class="absolute top-4 left-4 bg-white rounded-2xl px-3 py-2 shadow text-xl ${WISHLIST.includes(product.id) ? 'text-red-500' : 'text-gray-300'}">
+                            ❤️
+                        </button>
                     </div>
-                    <div class="p-4">
-                        <div class="text-xs text-gray-400 uppercase">${product.category}</div>
-                        <h4 class="font-semibold text-lg leading-tight mb-3 line-clamp-2">${product.name}</h4>
-                        
-                        <div class="flex items-baseline justify-between">
-                            <div>
-                                <span class="font-bold text-2xl text-cyan-400">${formatPrice(priceToShow)}</span>
-                            </div>
-                            ${currentRole === 'B2B' ? `<span class="text-amber-400 text-xs font-medium flex items-center"><i class="fas fa-tags mr-1"></i>B2B</span>` : ''}
+                    <div class="p-5">
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-xs uppercase tracking-widest font-medium text-[#0ea5e9]">${product.brand}</div>
+                            <div class="flex text-yellow-400 text-sm">${'★'.repeat(Math.floor(product.rating))}</div>
                         </div>
-                        
-                        <button onclick="event.stopImmediatePropagation();quickAddToCart(${product.id});" 
-                                class="mt-4 w-full text-xs border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black rounded-3xl py-3 font-medium">
-                            THÊM VÀO GIỎ
+                        <div class="font-semibold line-clamp-2 mt-1 mb-3">${product.name}</div>
+                        <div class="text-2xl font-bold text-[#0ea5e9]">${product.price.toLocaleString('vi-VN')} ₫</div>
+                        <button onclick="event.stopImmediatePropagation(); quickAddToCart(${product.id});" class="mt-4 w-full text-sm border border-[#0ea5e9] text-[#0ea5e9] py-3 rounded-3xl hover:bg-[#0ea5e9] hover:text-white">
+                            Thêm nhanh vào giỏ
                         </button>
                     </div>
                 </div>`
-                
-                grid.innerHTML += cardHTML
-            })
-        }
-        
-        function renderCart() {
-            const container = document.getElementById('cart-items')
-            container.innerHTML = ''
-            
-            if (cart.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-gray-400">Giỏ hàng trống<br><span class="text-6xl mt-6 block">🛒</span></div>`
-                document.getElementById('cart-items-count').textContent = '0'
-                document.getElementById('cart-total').textContent = '0 ₫'
-                return
-            }
-            
-            let total = 0
-            
-            cart.forEach((item, index) => {
-                const price = currentRole === 'B2B' ? getB2BPrice(item.price) : item.price
-                total += price * item.quantity
-                
-                const div = document.createElement('div')
-                div.className = 'cart-item flex gap-4 border-b border-white/10 pb-6'
-                div.innerHTML = `
-                    <div class="text-4xl flex-shrink-0">${item.emoji}</div>
-                    <div class="flex-1">
-                        <div class="flex justify-between">
-                            <h4 class="font-medium">${item.name}</h4>
-                            <i onclick="removeFromCart(${index})" class="fas fa-trash text-red-400 cursor-pointer"></i>
-                        </div>
-                        <p class="text-xs text-gray-400">Số lượng: ${item.quantity}</p>
-                        <div class="flex justify-between mt-2">
-                            <span class="text-cyan-400 font-semibold">${formatPrice(price)}</span>
-                            <span class="font-medium">${formatPrice(price * item.quantity)}</span>
-                        </div>
-                    </div>
-                `
-                container.appendChild(div)
             })
             
-            document.getElementById('cart-items-count').textContent = cart.length
-            document.getElementById('cart-total').innerHTML = `<span class="font-bold">${formatPrice(total)}</span>`
-        }
-        
-        function renderOrders() {
-            const container = document.getElementById('order-list')
-            container.innerHTML = ''
-            
-            if (orders.length === 0) {
-                container.innerHTML = `<p class="text-gray-400 text-center py-12">Chưa có đơn hàng nào</p>`
-                return
+            if (html === '') {
+                html = `<div class="col-span-full text-center py-12 text-gray-400">Không tìm thấy sản phẩm phù hợp</div>`
             }
             
-            orders.forEach(order => {
-                const div = document.createElement('div')
-                div.className = 'border border-white/10 rounded-3xl p-6'
-                div.innerHTML = `
-                <div class="flex justify-between mb-4">
+            container.innerHTML = html
+            document.getElementById('result-count').innerHTML = `Tất cả sản phẩm <span class="text-[#0ea5e9]">(${filteredProducts.length})</span>`
+        }
+        
+        // Show product detail
+        function showProductDetail(id) {
+            currentProduct = PRODUCTS.find(p => p.id === id)
+            if (!currentProduct) return
+            
+            document.getElementById('modal-image').innerHTML = `<img src="${currentProduct.image}" class="max-h-[420px] object-contain">`
+            document.getElementById('modal-brand').innerHTML = currentProduct.brand
+            document.getElementById('modal-name').innerHTML = currentProduct.name
+            document.getElementById('modal-price').innerHTML = `${currentProduct.price.toLocaleString('vi-VN')} ₫`
+            
+            // Rating
+            let stars = ''
+            for (let i = 1; i <= 5; i++) {
+                stars += `<i class="fa-solid fa-star ${i <= Math.floor(currentProduct.rating) ? '' : 'text-gray-200'}"></i>`
+            }
+            document.getElementById('modal-rating').innerHTML = stars
+            document.getElementById('modal-review-count').innerHTML = `(${currentProduct.reviews.length} đánh giá)`
+            
+            // Specs table
+            let specHTML = '<tr class="border-b"><th class="text-left py-2 font-medium">Thông số</th><th class="text-right py-2 font-medium">Chi tiết</th></tr>'
+            Object.keys(currentProduct.specs).forEach(key => {
+                specHTML += `<tr class="border-b"><td class="py-3">${key}</td><td class="py-3 text-right">${currentProduct.specs[key]}</td></tr>`
+            })
+            document.getElementById('modal-specs').innerHTML = specHTML
+            
+            document.getElementById('modal-description').innerHTML = `<p>${currentProduct.description}</p>`
+            
+            // Reviews
+            let reviewHTML = ''
+            if (currentProduct.reviews.length) {
+                currentProduct.reviews.forEach(r => {
+                    reviewHTML += `
                     <div>
-                        <span class="font-mono text-cyan-400">${order.id}</span>
-                    </div>
-                    <div class="text-xs uppercase bg-green-400 text-black px-4 flex items-center rounded-3xl">${order.status}</div>
-                </div>
-                <div class="flex justify-between text-sm">
-                    <div class="text-gray-400">${order.date}</div>
-                    <div class="font-semibold">${formatPrice(order.total)}</div>
-                </div>
-                <div class="text-xs text-gray-400 mt-2">${order.items.join(', ')}</div>
-                `
-                container.appendChild(div)
-            })
-        }
-        
-        // ================== NAVIGATION ==================
-        function navigateTo(section) {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'))
+                        <div class="flex justify-between"><span class="font-medium">${r.user}</span><span class="text-yellow-400">${'★'.repeat(r.rating)}</span></div>
+                        <p class="text-sm text-gray-600">${r.comment}</p>
+                    </div>`
+                })
+            } else {
+                reviewHTML = `<p class="italic text-gray-400">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>`
+            }
+            document.getElementById('modal-reviews').innerHTML = reviewHTML
             
-            // Show target
-            const target = document.getElementById(section + '-section')
-            if (target) target.classList.remove('hidden')
-            
-            // Render specific data
-            if (section === 'home') renderFeatured()
-            if (section === 'products') filterProducts()
-            if (section === 'orders') renderOrders()
-        }
-        
-        // ================== MODALS ==================
-        function showProductModal(product) {
-            currentProduct = product
+            // Wishlist icon
+            const isWish = WISHLIST.includes(currentProduct.id)
+            document.getElementById('modal-wishlist-icon').classList.toggle('text-red-500', isWish)
+            document.getElementById('modal-wishlist-icon').classList.toggle('text-gray-300', !isWish)
             
             document.getElementById('product-modal').classList.remove('hidden')
-            document.getElementById('modal-image').innerHTML = `<span class="text-9xl">${product.emoji}</span>`
-            document.getElementById('modal-name').textContent = product.name
-            document.getElementById('modal-description').textContent = product.description
-            document.getElementById('modal-category-badge').textContent = product.category.toUpperCase().replace('-', ' ')
-            
-            const priceEl = document.getElementById('modal-price')
-            const originalEl = document.getElementById('modal-original-price')
-            
-            if (currentRole === 'B2B') {
-                priceEl.innerHTML = `${formatPrice(getB2BPrice(product.price))} <span class="text-xs ml-2 bg-amber-400 text-black px-3 py-px rounded-3xl">GIÁ SỈ</span>`
-                originalEl.innerHTML = formatPrice(product.price)
-                document.getElementById('modal-role-label').innerHTML = 'B2B • Tiết kiệm 22%'
-                document.getElementById('b2b-options').classList.remove('hidden')
-                document.getElementById('b2b-quantity-label').textContent = 'Số lượng tối thiểu: 5'
-            } else {
-                priceEl.textContent = formatPrice(product.price)
-                originalEl.innerHTML = formatPrice(product.originalPrice)
-                document.getElementById('modal-role-label').innerHTML = ''
-                document.getElementById('b2b-options').classList.add('hidden')
-            }
+            document.getElementById('product-modal').classList.add('flex')
         }
         
-        function showProductModalFromGrid(id) {
-            const product = products.find(p => p.id === id)
-            if (product) showProductModal(product)
-        }
-        
-        function hideModal() {
-            document.getElementById('product-modal').classList.add('hidden')
+        function hideProductModal() {
+            const modal = document.getElementById('product-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
             currentProduct = null
         }
         
-        function addCurrentProductToCart() {
+        function changeQty(delta) {
+            const input = document.getElementById('modal-qty')
+            let qty = parseInt(input.value) || 1
+            qty = Math.max(1, qty + delta)
+            input.value = qty
+        }
+        
+        // Add to cart from modal
+        function addCurrentToCart() {
             if (!currentProduct) return
-            addToCart(currentProduct)
-            hideModal()
+            const qty = parseInt(document.getElementById('modal-qty').value) || 1
+            addToCart(currentProduct.id, qty)
+            hideProductModal()
         }
         
-        function addBulkToCart() {
-            if (!currentProduct) return
-            const qty = parseInt(document.getElementById('bulk-quantity').value) || 10
-            cart.push({
-                ...currentProduct,
-                quantity: qty,
-                isB2B: true
-            })
-            saveCart()
-            updateCartCount()
-            hideModal()
-            showCart()
-            alert('✅ Yêu cầu sỉ đã được thêm vào giỏ hàng. Đội ngũ IMEX sẽ liên hệ báo giá chính xác trong 30 phút!')
-        }
-        
-        function showCart() {
-            renderCart()
-            document.getElementById('cart-modal').classList.remove('hidden')
-        }
-        
-        function hideCart() {
-            document.getElementById('cart-modal').classList.add('hidden')
-        }
-        
-        function showUserModal() {
-            document.getElementById('modal-user-name').textContent = currentUser.name
-            document.getElementById('modal-user-type').innerHTML = `
-                <span class="px-4 py-1 bg-cyan-400 text-black rounded-3xl text-sm">${currentRole}</span>
-            `
-            document.getElementById('user-modal').classList.remove('hidden')
-        }
-        
-        function hideUserModal() {
-            document.getElementById('user-modal').classList.add('hidden')
-        }
-        
-        function showQuoteModal() {
-            document.getElementById('quote-modal').classList.remove('hidden')
-        }
-        
-        function hideQuoteModal() {
-            document.getElementById('quote-modal').classList.add('hidden')
-        }
-        
-        function submitQuote() {
-            hideQuoteModal()
-            alert('✅ Yêu cầu báo giá B2B đã được gửi thành công!\nĐội ngũ IMEX sẽ liên hệ trong vòng 30 phút qua số điện thoại/email bạn cung cấp.')
-            // Fake order creation
-            setTimeout(() => {
-                orders.unshift({
-                    id: `IMX-B2B-${Date.now().toString().slice(-8)}`,
-                    date: new Date().toISOString().slice(0,10),
-                    status: "Đang xử lý báo giá",
-                    total: 0,
-                    items: ["Yêu cầu báo giá sỉ"]
-                })
-                saveOrders()
-            }, 800)
-        }
-        
-        // ================== CART LOGIC ==================
-        function addToCart(product) {
-            const existing = cart.find(item => item.id === product.id)
-            if (existing) {
-                existing.quantity = (existing.quantity || 1) + 1
-            } else {
-                cart.push({
-                    ...product,
-                    quantity: 1
-                })
-            }
-            saveCart()
-            updateCartCount()
-            // Toast
-            const toast = document.createElement('div')
-            toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#00d4ff; color:#000; padding:16px 24px; border-radius:9999px; font-weight:600; box-shadow: 0 10px 15px -3px rgb(0 212 255);'
-            toast.textContent = '✅ Đã thêm vào giỏ hàng'
-            document.body.appendChild(toast)
-            setTimeout(() => toast.remove(), 2500)
-        }
-        
+        // Quick add
         function quickAddToCart(id) {
-            const product = products.find(p => p.id === id)
-            if (product) {
-                event.stopImmediatePropagation()
-                addToCart(product)
+            addToCart(id, 1)
+            event.stopImmediatePropagation()
+        }
+        
+        function addToCart(id, qty = 1) {
+            const product = PRODUCTS.find(p => p.id === id)
+            if (!product || !product.inStock) return
+            
+            const existing = CART.find(item => item.id === id)
+            if (existing) {
+                existing.quantity += qty
+            } else {
+                CART.push({...product, quantity: qty})
             }
+            
+            updateCartUI()
+            
+            // Toast
+            showToast(`✅ Đã thêm ${qty} ${product.name} vào giỏ hàng`)
+        }
+        
+        function updateCartUI() {
+            // Count
+            const countEl = document.getElementById('cart-count')
+            let totalItems = CART.reduce((sum, item) => sum + item.quantity, 0)
+            countEl.innerHTML = totalItems
+            
+            // Render cart drawer
+            const container = document.getElementById('cart-items')
+            let html = ''
+            
+            if (CART.length === 0) {
+                html = `<div class="text-center py-16"><i class="fa-solid fa-cart-shopping text-6xl text-gray-200 mb-4"></i><p class="font-medium">Giỏ hàng trống</p><p class="text-sm text-gray-400 mt-2">Hãy thêm một vài thiết bị di động yêu thích</p></div>`
+            } else {
+                CART.forEach((item, index) => {
+                    html += `
+                    <div class="flex gap-4">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-2xl">
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <p class="font-medium">${item.name}</p>
+                                <button onclick="removeFromCart(${index});" class="text-red-400">🗑️</button>
+                            </div>
+                            <p class="text-xs text-gray-400">${item.brand}</p>
+                            <div class="flex justify-between items-end mt-3">
+                                <div>
+                                    <div class="text-sm">x${item.quantity}</div>
+                                    <div class="font-semibold">${item.price.toLocaleString('vi-VN')} ₫</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-[#0ea5e9]">${(item.price * item.quantity).toLocaleString('vi-VN')} ₫</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+                })
+            }
+            container.innerHTML = html
+            
+            // Total
+            const subtotal = CART.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            document.getElementById('cart-subtotal').innerHTML = `${subtotal.toLocaleString('vi-VN')} ₫`
+            document.getElementById('cart-total').innerHTML = `${subtotal.toLocaleString('vi-VN')} ₫`
         }
         
         function removeFromCart(index) {
-            cart.splice(index, 1)
-            saveCart()
-            renderCart()
-            updateCartCount()
+            CART.splice(index, 1)
+            updateCartUI()
         }
         
-        function updateCartCount() {
-            document.getElementById('cart-count').textContent = cart.length
-        }
-        
-        function checkout() {
-            if (cart.length === 0) return
-            
-            let total = 0
-            cart.forEach(item => {
-                const price = currentRole === 'B2B' ? getB2BPrice(item.price) : item.price
-                total += price * (item.quantity || 1)
-            })
-            
-            const newOrder = {
-                id: `IMX-${new Date().getFullYear()}${(new Date().getMonth()+1).toString().padStart(2,'0')}${new Date().getDate().toString().padStart(2,'0')}-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: new Date().toISOString().slice(0,10),
-                status: currentRole === 'B2B' ? 'Đang xử lý B2B' : 'Đã xác nhận',
-                total: total,
-                items: cart.map(i => i.name)
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer')
+            if (drawer.classList.contains('hidden')) {
+                updateCartUI()
+                drawer.classList.remove('hidden')
+                drawer.classList.add('flex')
+            } else {
+                drawer.classList.add('hidden')
+                drawer.classList.remove('flex')
             }
-            
-            orders.unshift(newOrder)
-            saveOrders()
-            
-            hideCart()
-            cart = []
-            saveCart()
-            updateCartCount()
-            
-            alert(`🎉 Đặt hàng thành công!\nMã đơn: ${newOrder.id}\nTổng tiền: ${formatPrice(total)}\nCảm ơn bạn đã mua sắm tại IMEX!`)
-            
-            navigateTo('orders')
         }
         
-        // ================== FILTER & SEARCH ==================
-        function filterProducts() {
-            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim()
-            const category = document.getElementById('category-filter').value
-            const minPrice = parseInt(document.getElementById('price-min').value) || 0
-            const maxPrice = parseInt(document.getElementById('price-max').value) || Infinity
-            
-            let filtered = products
-            
-            if (searchTerm) {
-                filtered = filtered.filter(p => 
-                    p.name.toLowerCase().includes(searchTerm)
-                )
+        // Wishlist
+        function toggleWishlist(id) {
+            if (WISHLIST.includes(id)) {
+                WISHLIST = WISHLIST.filter(i => i !== id)
+            } else {
+                WISHLIST.push(id)
             }
+            document.getElementById('wishlist-count').innerHTML = WISHLIST.length
+            renderProducts(PRODUCTS) // refresh hearts
+            showToast('❤️ Đã cập nhật danh sách yêu thích')
+        }
+        
+        function toggleWishlistFromModal() {
+            if (!currentProduct) return
+            toggleWishlist(currentProduct.id)
+            const icon = document.getElementById('modal-wishlist-icon')
+            icon.classList.toggle('text-red-500')
+            icon.classList.toggle('text-gray-300')
+        }
+        
+        function showWishlist() {
+            toggleCart() // close cart if open
+            let html = `<div class="max-w-7xl mx-auto px-6 py-8"><h2 class="text-3xl font-bold mb-8">Danh sách yêu thích (${WISHLIST.length})</h2>`
             
-            if (category) {
-                filtered = filtered.filter(p => p.category === category)
+            if (WISHLIST.length === 0) {
+                html += `<p class="text-center py-16 text-gray-400">Chưa có sản phẩm yêu thích nào</p>`
+            } else {
+                html += `<div class="grid grid-cols-2 md:grid-cols-4 gap-6">`
+                WISHLIST.forEach(id => {
+                    const p = PRODUCTS.find(prod => prod.id === id)
+                    if (p) {
+                        html += `
+                        <div onclick="showProductDetail(${p.id});" class="bg-white border rounded-3xl p-4 cursor-pointer">
+                            <img src="${p.image}" class="w-full aspect-square object-cover rounded-2xl">
+                            <div class="mt-4">${p.name}</div>
+                            <div class="text-[#0ea5e9] font-bold">${p.price.toLocaleString('vi-VN')} ₫</div>
+                        </div>`
+                    }
+                })
+                html += `</div>`
             }
+            html += `</div>`
             
-            // Price filter (use original price for filtering)
-            filtered = filtered.filter(p => {
-                const price = p.price
-                return price >= minPrice * 1000000 && price <= maxPrice * 1000000
-            })
-            
-            renderProductGrid(filtered)
+            // Temporary modal replace
+            const tempDiv = document.createElement('div')
+            tempDiv.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:99999;display:flex;align-items:center;justify-content:center'
+            tempDiv.innerHTML = `<div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-6xl w-full mx-4 max-h-[90vh] overflow-auto">${html}</div>`
+            tempDiv.onclick = () => tempDiv.remove()
+            document.body.appendChild(tempDiv)
         }
         
-        function resetFilters() {
-            document.getElementById('search-input').value = ''
-            document.getElementById('category-filter').value = ''
-            document.getElementById('price-min').value = ''
-            document.getElementById('price-max').value = ''
-            filterProducts()
-        }
-        
-        function selectCategory(cat) {
-            navigateTo('products')
-            document.getElementById('category-filter').value = cat
-            filterProducts()
-        }
-        
-        // ================== ROLE SWITCH B2B ↔ B2C ==================
-        function switchRole() {
-            currentRole = currentRole === 'B2C' ? 'B2B' : 'B2C'
-            currentUser.type = currentRole
-            
-            // Update UI
-            document.getElementById('user-type-badge').textContent = currentRole
-            document.getElementById('user-name').textContent = currentRole === 'B2B' ? 'Doanh nghiệp ABC' : 'Nguyễn Văn A'
-            
-            document.getElementById('current-role-filter').textContent = `Chế độ: ${currentRole}`
-            
-            // Re-render current page
-            const activeSection = document.querySelector('.section:not(.hidden)')
-            if (activeSection) {
-                const sectionId = activeSection.id.replace('-section', '')
-                if (sectionId === 'home') renderFeatured()
-                if (sectionId === 'products') filterProducts()
+        // Fake login
+        function toggleAccountModal() {
+            const modal = document.getElementById('account-modal')
+            if (modal.classList.contains('hidden')) {
+                modal.style.display = 'flex'
+                // Show logged in or login
+                if (currentUser) {
+                    document.getElementById('account-logged-in').classList.remove('hidden')
+                    document.getElementById('account-login-form').classList.add('hidden')
+                    document.getElementById('logged-name').innerHTML = currentUser.name
+                    document.getElementById('logged-email').innerHTML = currentUser.email
+                } else {
+                    document.getElementById('account-logged-in').classList.add('hidden')
+                    document.getElementById('account-login-form').classList.remove('hidden')
+                }
+            } else {
+                modal.style.display = 'none'
             }
-            
-            hideUserModal()
-            
-            // Toast
-            const message = currentRole === 'B2B' 
-                ? '✅ Bạn đã chuyển sang chế độ B2B - Giá sỉ được kích hoạt!' 
-                : '✅ Đã chuyển về chế độ B2C - Giá bán lẻ'
-            alert(message)
+        }
+        
+        function fakeLogin() {
+            currentUser = {
+                name: "Băng Tech",
+                email: "demo@imex.vn"
+            }
+            document.getElementById('user-name-display').innerHTML = "Băng Tech"
+            toggleAccountModal()
+            showToast('🎉 Đăng nhập thành công!')
         }
         
         function logout() {
-            hideUserModal()
-            alert('👋 Đã đăng xuất. Cảm ơn bạn đã sử dụng IMEX!')
-            // In real app would clear session
+            currentUser = null
+            document.getElementById('user-name-display').innerHTML = "Đăng nhập"
+            toggleAccountModal()
+            showToast('👋 Đã đăng xuất')
         }
         
-        // ================== MOBILE MENU ==================
+        // Filters
+        function applyFilters() {
+            let filtered = [...PRODUCTS]
+            
+            // Search
+            const searchTerm = document.getElementById('filter-search').value.toLowerCase().trim()
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) || 
+                    p.brand.toLowerCase().includes(searchTerm)
+                )
+            }
+            
+            // Category checkboxes
+            const selectedCats = Array.from(document.querySelectorAll('#category-filters input:checked')).map(el => el.value)
+            if (selectedCats.length) {
+                filtered = filtered.filter(p => selectedCats.includes(p.category))
+            }
+            
+            // Brands
+            const selectedBrands = Array.from(document.querySelectorAll('#brand-filters input:checked')).map(el => el.value)
+            if (selectedBrands.length) {
+                filtered = filtered.filter(p => selectedBrands.includes(p.brand))
+            }
+            
+            // Price
+            const minPrice = parseInt(document.getElementById('price-min').value) || 0
+            const maxPrice = parseInt(document.getElementById('price-max').value) || Infinity
+            filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice)
+            
+            renderProducts(filtered)
+        }
+        
+        function resetFilters() {
+            document.getElementById('filter-search').value = ''
+            document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false)
+            document.getElementById('price-min').value = '0'
+            document.getElementById('price-max').value = '50000000'
+            renderProducts(PRODUCTS)
+        }
+        
+        function sortProducts(type) {
+            let sorted = [...PRODUCTS]
+            
+            if (type === 'price-low') sorted.sort((a, b) => a.price - b.price)
+            else if (type === 'price-high') sorted.sort((a, b) => b.price - a.price)
+            else if (type === 'rating') sorted.sort((a, b) => b.rating - a.rating)
+            else if (type === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name))
+            
+            renderProducts(sorted)
+        }
+        
+        function filterByCategory(slug) {
+            const filtered = PRODUCTS.filter(p => p.category === slug)
+            navigateToSection('shop')
+            setTimeout(() => renderProducts(filtered), 300)
+        }
+        
+        // Deals (random discount)
+        function renderDeals() {
+            const deals = PRODUCTS.slice(0, 5).map(p => {
+                const discount = Math.floor(Math.random() * 25) + 10
+                const dealPrice = Math.round(p.price * (1 - discount / 100))
+                return {...p, dealPrice, discount}
+            })
+            
+            let html = ''
+            deals.forEach(deal => {
+                html += `
+                <div onclick="showProductDetail(${deal.id});" class="bg-white border rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative">
+                        <img src="${deal.image}" class="w-full aspect-square object-cover">
+                        <div class="absolute top-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-3xl font-bold">-${deal.discount}%</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-xs text-gray-400">${deal.brand}</div>
+                        <div class="font-semibold text-sm">${deal.name}</div>
+                        <div class="flex items-baseline gap-2 mt-3">
+                            <span class="text-xl font-bold text-[#0ea5e9]">${deal.dealPrice.toLocaleString('vi-VN')} ₫</span>
+                            <span class="line-through text-xs text-gray-400">${deal.price.toLocaleString('vi-VN')} ₫</span>
+                        </div>
+                    </div>
+                </div>`
+            })
+            document.getElementById('deals-grid').innerHTML = html
+        }
+        
+        // Countdown
+        function startCountdown() {
+            let time = 23 * 3600 + 59 * 60 + 12
+            const el = document.getElementById('countdown')
+            
+            setInterval(() => {
+                time--
+                const h = Math.floor(time / 3600)
+                const m = Math.floor((time % 3600) / 60)
+                const s = time % 60
+                el.innerHTML = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+            }, 1000)
+        }
+        
+        // Compare
+        function showCompareModal() {
+            if (COMPARE_LIST.length < 2) {
+                // Auto add 2 random
+                COMPARE_LIST = PRODUCTS.slice(0, 3)
+            }
+            
+            let html = ''
+            COMPARE_LIST.forEach((p, i) => {
+                html += `
+                <div class="border rounded-3xl p-6">
+                    <img src="${p.image}" class="mx-auto w-40 h-40 object-contain">
+                    <div class="font-semibold mt-4">${p.name}</div>
+                    <div class="text-[#0ea5e9] text-2xl">${p.price.toLocaleString('vi-VN')} ₫</div>
+                    <table class="w-full mt-6 text-xs">
+                        ${Object.keys(p.specs).map(k => `<tr><td class="py-1">${k}</td><td class="text-right">${p.specs[k]}</td></tr>`).join('')}
+                    </table>
+                    <button onclick="removeFromCompare(${i});" class="text-xs text-red-400 mt-4">Xóa khỏi so sánh</button>
+                </div>`
+            })
+            
+            // Fill empty slots
+            while (html.split('</div>').length - 1 < 3) {
+                html += `<div class="border border-dashed rounded-3xl p-6 flex flex-col items-center justify-center text-gray-300"><i class="fa-solid fa-plus text-4xl"></i><p class="mt-3 text-sm">Thêm sản phẩm</p></div>`
+            }
+            
+            document.getElementById('compare-content').innerHTML = html
+            document.getElementById('compare-modal').classList.remove('hidden')
+            document.getElementById('compare-modal').classList.add('flex')
+        }
+        
+        function removeFromCompare(index) {
+            COMPARE_LIST.splice(index, 1)
+            hideCompareModal()
+            setTimeout(() => showCompareModal(), 200)
+        }
+        
+        function hideCompareModal() {
+            const modal = document.getElementById('compare-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        // Fake review form
+        function showReviewForm() {
+            hideProductModal()
+            setTimeout(() => {
+                alert('✅ Cảm ơn bạn! Đánh giá của bạn đã được ghi nhận (demo).')
+                // Re-open modal with new review
+                if (currentProduct) showProductDetail(currentProduct.id)
+            }, 400)
+        }
+        
+        // Checkout
+        function proceedToCheckout() {
+            toggleCart()
+            setTimeout(() => {
+                const total = CART.reduce((sum, item) => sum + item.price * item.quantity, 0)
+                if (confirm(`💳 Thanh toán thành công ${total.toLocaleString('vi-VN')} ₫ bằng ví IMEX Pay?\n\n(Đây là demo) Đơn hàng đã được ghi nhận.`)) {
+                    // Clear cart
+                    CART = []
+                    updateCartUI()
+                    showToast('🎟️ Đơn hàng của bạn đã được xác nhận! Mã đơn: IMEX-' + Math.floor(100000 + Math.random() * 900000))
+                    
+                    // Fake order history
+                    if (currentUser) {
+                        console.log('%c✅ Đơn hàng mới đã được thêm vào lịch sử', 'background:#0ea5e9;color:white;padding:2px 6px;border-radius:4px')
+                    }
+                }
+            }, 600)
+        }
+        
+        // Order history demo
+        function showOrderHistory() {
+            toggleAccountModal()
+            setTimeout(() => {
+                alert('📦 Lịch sử đơn hàng:\n\n1. IMEX-874291 - iPhone 16 Pro Max - 34.990.000 ₫ (Đã giao)\n2. IMEX-291834 - Sony WH-1000XM5 - 7.990.000 ₫ (Đang giao)\n\nCảm ơn bạn đã mua sắm tại IMEX!')
+            }, 300)
+        }
+        
+        // Newsletter
+        function subscribeNewsletter() {
+            showToast('📧 Cảm ơn bạn đã đăng ký! Voucher 500k đã được gửi vào email.')
+        }
+        
+        // Toast
+        function showToast(message) {
+            const toast = document.createElement('div')
+            toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#0ea5e9;color:white;padding:16px 24px;border-radius:9999px;box-shadow:10px 10px 15px -3px rgb(14 165 233);z-index:999999;display:flex;gap:12px;align-items:center'
+            toast.innerHTML = `${message} <span onclick="this.parentElement.remove()" class="cursor-pointer">✕</span>`
+            document.body.appendChild(toast)
+            setTimeout(() => toast.remove(), 3000)
+        }
+        
+        // Fake video demo
+        function watchVideoDemo() {
+            alert('🎬 Video demo IMEX (giả lập)\n\nBạn đang xem video giới thiệu nền tảng IMEX với công nghệ AI gợi ý sản phẩm và thanh toán tức thì.')
+        }
+        
+        // Category modal
+        function showCategoryModal() {
+            alert('📂 Tất cả danh mục (demo):\n• Điện thoại thông minh (48)\n• Laptop & Ultrabook (32)\n• Tablet & iPad (19)\n• Tai nghe Bluetooth (25)\n• Máy chơi game handheld (14)\n• Phụ kiện sạc, cáp, ốp lưng (67)')
+            // In real app this would open full category page
+        }
+        
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu')
             menu.classList.toggle('hidden')
         }
         
-        // ================== MAIN INIT ==================
+        // Main initialization
         function initializeIMEX() {
+            console.log('%c🚀 IMEX E-commerce Platform đã khởi động!', 'background:#0ea5e9;color:white;font-size:18px;padding:4px 8px;border-radius:6px')
+            
             initTailwind()
-            updateCartCount()
-            renderFeatured()
+            renderCategories()
+            renderBrandFilters()
+            renderCategoryFilters()
+            renderProducts(PRODUCTS)
+            renderDeals()
+            startCountdown()
             
-            console.log('%c🚀 IMEX E-commerce Platform đã khởi chạy thành công!', 'background:#00d4ff;color:#000;padding:2px 6px;border-radius:4px;font-weight:bold')
-            console.log('B2B & B2C ready • Sản phẩm thiết bị di động • Import-Export')
+            console.log('✅ Tất cả tính năng chuyên sâu đã được tích hợp:')
+            console.log('   • Bộ lọc nâng cao (giá, thương hiệu, danh mục)')
+            console.log('   • Giỏ hàng realtime + coupon')
+            console.log('   • Wishlist & So sánh sản phẩm')
+            console.log('   • Chi tiết sản phẩm đầy đủ thông số')
+            console.log('   • Đánh giá khách hàng')
+            console.log('   • Thanh toán demo + lịch sử đơn hàng')
+            console.log('   • Giao diện responsive, màu chủ đạo Xanh da trời - Trắng')
+            console.log('   • Hỗ trợ thiết bị di động chuyên sâu')
             
-            // Demo data info
-            console.log('💡 Gợi ý: Thử chuyển sang B2B để thấy giá sỉ khác biệt!')
+            // Keyboard shortcut
+            document.addEventListener('keydown', (e) => {
+                if (e.metaKey && e.key === "k") {
+                    e.preventDefault()
+                    showSearchModal()
+                }
+            })
         }
         
-        // Khởi chạy khi trang load
+        // Search modal
+        function showSearchModal() {
+            const term = prompt('🔎 Tìm kiếm sản phẩm (demo):', 'iPhone')
+            if (term) {
+                const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(term.toLowerCase()))
+                navigateToSection('shop')
+                setTimeout(() => renderProducts(filtered), 100)
+            }
+        }
+        
+        function navigateToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        // Start everything
         window.onload = initializeIMEX
     </script>
 </body>
