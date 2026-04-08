@@ -1,6 +1,5 @@
 # IMEX.github.io
 Nền tảng thương mại điện tử chuyên biệt thiết bị di động 
-<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
